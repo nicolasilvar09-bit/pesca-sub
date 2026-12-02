@@ -37,6 +37,9 @@ function setupI18n() {
   const o = $('optBtn');
   if (o && !$('langBtn')) { const b = document.createElement('button'); b.className = 'btn alt'; b.id = 'langBtn'; b.style.cssText = 'margin:8px 0 0 8px'; b.textContent = EN ? '🇧🇷 PORTUGUÊS' : '🇺🇸 ENGLISH'; b.onclick = () => setLang(EN ? 'pt' : 'en'); o.after(b); }
   if (!EN) return;
+  // nomes de lugares ficam como estão (sem isso, 'Saco do Cherne' viraria 'Saco do Snowy grouper')
+  const keep = n => { if (n && !EN_DICT[n]) EN_DICT[n] = n; };
+  SPOTS.forEach(s => keep(s.name)); Object.values(DEEP_DEF).flat().forEach(d => keep(d.name)); Object.values(LB_SPOTS).flat().forEach(([, n]) => keep(n)); Object.values(LEGENDS).forEach(L => L.home.forEach(keep));
   i18nBuild(); trNode(document.body); document.title = 'Deep Spear · Spearfishing';
   I18N.obs = new MutationObserver(ms => { for (const m of ms) { if (m.type === 'characterData') trNode(m.target); else m.addedNodes.forEach(trNode); } });
   I18N.obs.observe(document.body, { childList: true, subtree: true, characterData: true });

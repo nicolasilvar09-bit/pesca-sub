@@ -182,4 +182,3 @@ const EN_DICT = {
   // ---------- palavras soltas comuns ----------
   'peixes': 'fish', 'peixe': 'fish', 'pontos': 'points', 'minutos': 'minutes', 'hoje': 'today', 'amanhã': 'tomorrow', 'agora': 'now', 'tentativas': 'attempts',
 };
-setupI18n();

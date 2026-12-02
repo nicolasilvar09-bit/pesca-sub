@@ -45,27 +45,27 @@ function shareCard(e) {
   g.globalCompositeOperation = 'source-over';
   // cabeçalho
   g.fillStyle = '#fff'; g.font = F('900', 58); g.textBaseline = 'top'; g.fillText('DEEP SPEAR', 64, 60);
-  g.fillStyle = 'rgba(200,240,250,.75)'; g.font = F('600', 28); g.fillText('PESCA SUB', 68, 126);
-  g.textAlign = 'right'; g.fillText(REGION_NAME[e.region] || '', W - 64, 72); g.font = F('500', 26); g.fillText(new Date(e.date).toLocaleDateString('pt-BR'), W - 64, 110); g.textAlign = 'left';
+  g.fillStyle = 'rgba(200,240,250,.75)'; g.font = F('600', 28); g.fillText(tr('PESCA SUB'), 68, 126);
+  g.textAlign = 'right'; g.fillText(tr(REGION_NAME[e.region] || ''), W - 64, 72); g.font = F('500', 26); g.fillText(new Date(e.date).toLocaleDateString('pt-BR'), W - 64, 110); g.textAlign = 'left';
   // selos
   const tags = [e.leg && '🐉 LENDÁRIO · ' + e.leg.toUpperCase(), e.rec && '🏅 RECORDE PESSOAL', e.trophy && '🏆 TROFÉU', e.rare && '★ PEIXE RARO'].filter(Boolean);
   let tx = 64; g.font = F('800', 30);
-  for (const t of tags) { const w = g.measureText(t).width + 44; g.fillStyle = '#ffb020'; rr(g, tx, 196, w, 56, 28); g.fill(); g.fillStyle = '#2a1a00'; g.fillText(t, tx + 22, 208); tx += w + 16; }
+  for (const t0 of tags) { const t = tr(t0), w = g.measureText(t).width + 44; g.fillStyle = '#ffb020'; rr(g, tx, 196, w, 56, 28); g.fill(); g.fillStyle = '#2a1a00'; g.fillText(t, tx + 22, 208); tx += w + 16; }
   // o peixe
   const fw = 1000, fh = 520, fish = fishRender(e.key, fw, fh), fy = 290;
   const sh = g.createRadialGradient(W / 2, fy + fh * 0.9, 10, W / 2, fy + fh * 0.9, 420); sh.addColorStop(0, 'rgba(0,0,0,.45)'); sh.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = sh; g.save(); g.scale(1, 0.18); g.fillRect(0, (fy + fh * 0.9) / 0.18 - 420, W, 840); g.restore();
   g.drawImage(fish, (W - fw) / 2, fy);
   // nome
-  g.fillStyle = '#fff'; g.font = F('900', 84); g.fillText(sp.name, 64, 840);
+  g.fillStyle = '#fff'; g.font = F('900', 84); g.fillText(tr(sp.name), 64, 840, W - 128);
   const info = SP_INFO[e.key];
   if (info) { g.fillStyle = 'rgba(200,240,250,.7)'; g.font = F('italic 400', 34, 'Georgia,serif'); g.fillText(info[0], 66, 936); }
   // números
-  const box = (x, lab, val) => { g.fillStyle = 'rgba(2,16,24,.6)'; rr(g, x, 1000, 300, 150, 22); g.fill(); g.strokeStyle = 'rgba(47,208,192,.5)'; g.lineWidth = 2; g.stroke(); g.fillStyle = 'rgba(200,240,250,.7)'; g.font = F('700', 24); g.fillText(lab, x + 24, 1022); g.fillStyle = '#fff'; g.font = F('900', val.length > 12 ? 34 : 52); g.fillText(val, x + 24, 1066, 262); };
+  const box = (x, lab, val) => { g.fillStyle = 'rgba(2,16,24,.6)'; rr(g, x, 1000, 300, 150, 22); g.fill(); g.strokeStyle = 'rgba(47,208,192,.5)'; g.lineWidth = 2; g.stroke(); g.fillStyle = 'rgba(200,240,250,.7)'; g.font = F('700', 24); g.fillText(tr(lab), x + 24, 1022); g.fillStyle = '#fff'; g.font = F('900', val.length > 12 ? 34 : 52); g.fillText(val, x + 24, 1066, 262); };
   box(64, 'PESO', fmtKg(e.kg) + ' kg'); box(390, 'TAMANHO', e.cm + ' cm'); box(716, 'LOCAL', e.spot || '—');
-  g.fillStyle = '#7cf0a8'; g.font = F('700', 28); g.fillText(`✓ Na medida (mínimo ${Math.round(sp.min * 100)} cm) · pescado por ${myName()}`, 64, 1182, W - 128);
+  g.fillStyle = '#7cf0a8'; g.font = F('700', 28); g.fillText(tr(`✓ Na medida (mínimo ${Math.round(sp.min * 100)} cm) · pescado por ${myName()}`), 64, 1182, W - 128);
   // rodapé
   g.fillStyle = 'rgba(255,255,255,.1)'; g.fillRect(0, Hh - 104, W, 104);
-  g.textAlign = 'center'; g.fillStyle = 'rgba(220,245,250,.8)'; g.font = F('600', 24); g.fillText('JOGUE GRÁTIS NO NAVEGADOR', W / 2, Hh - 88); g.fillStyle = '#2fd0c0'; g.font = F('800', 34); g.fillText(SHARE.url, W / 2, Hh - 54); g.textAlign = 'left';
+  g.textAlign = 'center'; g.fillStyle = 'rgba(220,245,250,.8)'; g.font = F('600', 24); g.fillText(tr('JOGUE GRÁTIS NO NAVEGADOR'), W / 2, Hh - 88); g.fillStyle = '#2fd0c0'; g.font = F('800', 34); g.fillText(SHARE.url, W / 2, Hh - 54); g.textAlign = 'left';
   return cv;
 }
 function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
