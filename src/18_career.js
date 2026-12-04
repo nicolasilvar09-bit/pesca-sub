@@ -83,6 +83,8 @@ function tutActive() { return SV.tut != null && SV.tut < TUT.length; }
 function setupTut() {
   // quem já tem progresso não vê o tutorial
   if (SV.tut == null) SV.tut = (SV.money !== 300 || (SV.guns || []).length > 1 || Object.keys(SV.best || {}).length || (SV.boats || []).length > 1) ? TUT.length : 0;
+  // o passo a passo só acompanha a primeira entrada; depois disso não volta mais (dá para rever nas dicas da LOJA)
+  if (tutActive() && (SV.sessions || 0) > 1) SV.tut = TUT.length;
   $('tutSkip').onclick = () => { SV.tut = TUT.length; save(); tutHUD(); AU.click(); };
   tutHUD();
 }

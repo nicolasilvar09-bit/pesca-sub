@@ -214,14 +214,18 @@ function loop() {
 }
 function startGame() {
   AU.init(); started = true; $('menu').classList.add('hide'); $('hud').classList.remove('hide');
-  if (innerHeight > innerWidth) toast('Dica: na horizontal o jogo fica melhor.', 4);
+  // conta as entradas no jogo: tutorial e avisos de controle só na primeira vez
+  if (SV.sessions == null && SV.tut != null) SV.sessions = 1; // quem já jogava antes deste contador não é jogador novo
+  SV.sessions = (SV.sessions || 0) + 1; const first = SV.sessions === 1;
+  if (innerHeight > innerWidth && !(SV.tips || {}).horiz) { SV.tips = SV.tips || {}; SV.tips.horiz = 1; toast('Dica: na horizontal o jogo fica melhor.', 4); }
   try { const d = document.documentElement; if (d.requestFullscreen && matchMedia('(pointer:coarse)').matches) d.requestFullscreen().then(() => { try { screen.orientation.lock('landscape').catch(() => { }); } catch (e) { } }).catch(() => { }); } catch (e) { }
   BOAT.camYaw = 0; camera.position.set(BOAT.pos.x, 6, BOAT.pos.z + 12);
   // avisos da largada um de cada vez, em vez de quatro empilhados
-  toast('Joystick: acelera e vira a lancha. Siga a seta laranja até o ponto.', 5);
-  setTimeout(() => toast('Toque MAPA para escolher outro destino.', 5), 5500);
+  if (first) { toast('Joystick: acelera e vira a lancha. Siga a seta laranja até o ponto.', 5); setTimeout(() => toast('Toque MAPA para escolher outro destino.', 5), 5500); }
   setTimeout(backupReminder, 22000); seedXP(); setupTut(); careerHUD(); introStart();
-  const D = ensureDaily(); if (D.list.some(m => !m.done)) setTimeout(() => toast(`Missões do dia: ${D.list.filter(m => !m.done).length} abertas (LOJA › Missões).`, 5), 11000);
+  // lembrete das missões: uma vez por dia de jogo, não a cada entrada
+  const D = ensureDaily(); if (D.list.some(m => !m.done) && SV.missTip !== SV.day) { SV.missTip = SV.day; setTimeout(() => toast(`Missões do dia: ${D.list.filter(m => !m.done).length} abertas (LOJA › Missões).`, 5), 11000); }
+  save();
 }
 // o mundo é montado em etapas, soltando a página entre elas: a conexão online anda junto em vez de esperar o 3D todo
 const yieldUI = () => new Promise(r => setTimeout(r, 0));
